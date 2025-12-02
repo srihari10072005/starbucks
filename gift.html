@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Starbucks Gift Cards</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff;
+      color: #333;
+    }
+
+    /* Navbar Styles */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 40px;
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+    }
+    .navbar-left {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+    .navbar-left img {
+      height: 40px;
+    }
+    .navbar-links {
+      display: flex;
+      gap: 25px;
+    }
+    .navbar-links a {
+      text-decoration: none;
+      color: #000;
+      font-size: 16px;
+      font-weight: 500;
+      padding-bottom: 4px;
+    }
+    .navbar-links a.active {
+      color: #006341;
+      border-bottom: 2px solid #006341;
+    }
+    .navbar-links a:hover {
+      color: #006341;
+    }
+    .navbar-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: #f5f5f5;
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      padding: 5px;
+      font-size: 14px;
+      width: 200px;
+    }
+    .search-box i {
+      color: #666;
+      margin-right: 6px;
+    }
+    .profile-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #666;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #444;
+      cursor: pointer;
+    }
+
+    /* Main Content Styles */
+    header {
+      background: #1e3932;
+      color: white;
+      padding: 15px 40px;
+      font-size: 18px;
+    }
+    header a {
+      color: #ccc;
+      text-decoration: none;
+    }
+    header a:hover {
+      color: #fff;
+    }
+
+    .category-navbar {
+      display: flex;
+      background: #f5f5f5;
+      padding: 10px 40px;
+      border-bottom: 1px solid #ddd;
+      overflow-x: auto;
+    }
+    .category-navbar a {
+      margin-right: 25px;
+      font-weight: bold;
+      color: #666;
+      text-decoration: none;
+      padding-bottom: 6px;
+      white-space: nowrap;
+    }
+    .category-navbar a.active {
+      color: #006341;
+      border-bottom: 2px solid #006341;
+    }
+
+    .category-section {
+      margin: 30px 40px;
+    }
+
+    .category-title {
+      font-size: 24px;
+      color: #1e3932;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .cards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      display: flex;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid #e0e0e0;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    .card-image {
+      width: 120px;
+      height: 140px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .card-content {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .card-title {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #1e3932;
+    }
+
+    .card-description {
+      font-size: 14px;
+      margin: 0 0 15px;
+      color: #555;
+      line-height: 1.4;
+    }
+
+    .card-button {
+      background: #006341;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      width: fit-content;
+      transition: background 0.3s ease;
+    }
+    .card-button:hover {
+      background: #004d2a;
+    }
+
+    /* Green divider */
+    .green-divider {
+      background: #1e3932;
+      height: 50px;
+      width: 100%;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 12px 20px;
+      }
+      .navbar-links {
+        gap: 15px;
+      }
+      .search-box input {
+        width: 150px;
+      }
+      
+      header, .category-navbar, .category-section {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      
+      .cards-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .card {
+        flex-direction: column;
+      }
+      
+      .card-image {
+        width: 100%;
+        height: 160px;
+      }
+    }
+  </style>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Main Navigation -->
+  <div class="navbar">
+    <div class="navbar-left">
+      <img src="https://upload.wikimedia.org/wikipedia/sco/d/d3/Starbucks_Corporation_Logo_2011.svg" alt="Starbucks Logo">
+      <div class="navbar-links">
+        <a href="Starbucks.html">Home</a>
+        <a href="#" class="active">Gift</a>
+        <a href="Order.html">Order</a>
+        <a href="#">Pay</a>
+        <a href="#">Store</a>
+        <a href="#">Corporate Gifting</a>
+      </div>
+    </div>
+    <div class="navbar-right">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Looking for something specific?">
+      </div>
+      <div class="profile-icon">
+        <i class="fas fa-user"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Breadcrumb -->
+  <header>
+    <a href="#">Home</a> > Gift Cards
+  </header>
+
+  <!-- Green divider -->
+  <div class="green-divider"></div>
+
+  <!-- Category Navigation -->
+  <div class="category-navbar">
+    <a href="#" class="active">FEATURED</a>
+    <a href="#">BIRTHDAY</a>
+    <a href="#">THANK YOU</a>
+    <a href="#">CONGRATULATIONS</a>
+    <a href="#">FESTIVAL</a>
+    <a href="#">CORPORATE</a>
+  </div>
+
+  <!-- Featured Category -->
+  <div class="category-section">
+    <h2 class="category-title">Anytime</h2>
+    <div class="cards-container">
+      <div class="card">
+        <img src="https://preprodtsbstorage.blob.core.windows.net/cms/uploads/TSB_GC_indiacard_1_1_28dafb2bb6.png" alt="India Exclusive" class="card-image">
+        <div class="card-content">
+          <div>
+            <h3 class="card-title">India Exclusive</h3>
+            <p class="card-description">Bring in the festive season and make each celebration memorable.</p>
+          </div>
+          <button class="card-button">Add Item</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://preprodtsbstorage.blob.core.windows.net/cms/uploads/71d3780c_be6e_46b1_ab01_8a2bce244a7f_1_1_2d1afadaa0.png" alt="Starbucks Coffee" class="card-image">
+        <div class="card-content">
+          <div>
+            <h3 class="card-title">Starbucks Coffee</h3>
+            <p class="card-description">Starbucks is best when shared. Treat your pals to a good cup of coffee.</p>
+          </div>
+          <button class="card-button">Add Item</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://preprodtsbstorage.blob.core.windows.net/cms/uploads/7c6f7c64_3f89_4ba2_9af8_45fc6d94ad35_1_1bdd3bf075.webp" alt="U Keep Me Warm" class="card-image">
+        <div class="card-content">
+          <div>
+            <h3 class="card-title">U Keep Me Warm</h3>
+            <p class="card-description">Captivating, cosy, coffee. Gift your loved ones this Starbucks Gift Card.</p>
+          </div>
+          <button class="card-button">Add Item</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Congratulations Category -->
+  <div class="category-section">
+    <h2 class="category-title">Congratulations</h2>
+    <div class="cards-container">
+      <div class="card">
+        <img src="https://preprodtsbstorage.blob.core.windows.net/cms/uploads/97ee3280_2f05_43ad_bd94_f5c184d4f502_1_0a31455af9.png" alt="Congrats" class="card-image">
+        <div class="card-content">
+          <div>
+            <h3 class="card-title">Congrats</h3>
+            <p class="card-description">Coffee. Cheer. Celebrate. Enjoy each of your special moments with Starbucks.</p>
+          </div>
+          <button class="card-button">Add Item</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thank You Category -->
+  <div class="category-section">
+    <h2 class="category-title">Thank You</h2>
+    <div class="cards-container">
+      <div class="card">
+        <img src="https://preprodtsbstorage.blob.core.windows.net/cms/uploads/202508080320339659530_DSERD_Thank_You_2_1_d78015cb53.png" alt="More Than Words" class="card-image">
+        <div class="card-content">
+          <div>
+            <h3 class="card-title">More Than Words</h3>
+            <p class="card-description">Whether it's a big favor or a small gesture, a Starbucks gift card is the perfect way to say thanks.</p>
+          </div>
+          <button class="card-button">Add Item</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://preprodtsbstorage.blob.core.windows.net/cms/uploads/20250808032033915131_M099_HY_Thank_You_1_a28739eb3a.png" alt="A Sip of Appreciation" class="card-image">
+        <div class="card-content">
+          <div>
+            <h3 class="card-title">A Sip of Appreciation</h3>
+            <p class="card-description">Say thank you in the most flavorful way—with a Starbucks gift card brewed with gratitude.</p>
+          </div>
+          <button class="card-button">Add Item</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Festive Specials Category -->
+  <div class="category-section">
+    <h2 class="category-title">Festive Specials</h2>
+    <div class="cards-container">
+      <div class="card">
+        <img src="https://preprodtsbstorage.blob.core.windows.net/cms/uploads/2025080803203353063261_NSC_5_Diwali_1_125acb97dc.png" alt="Brewed for the Festivities" class="card-image">
+        <div class="card-content">
+          <div>
+            <h3 class="card-title">Brewed for the Festivities</h3>
+            <p class="card-description">Make Diwali gifting easy and elegant with a card that brings warmth, joy, and a little sparkle.</p>
+          </div>
+          <button class="card-button">Add Item</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://preprodtsbstorage.blob.core.windows.net/cms/uploads/20250808032033463672_QYO_3_VD_Diwali_2_738157c689.png" alt="Light Up Their Day" class="card-image">
+        <div class="card-content">
+          <div>
+            <h3 class="card-title">Light Up Their Day</h3>
+            <p class="card-description">Celebrate the festival of lights with a Starbucks gift card—thoughtful, joyful, and full of cheer.</p>
+          </div>
+          <button class="card-button">Add Item</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
